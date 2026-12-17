@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Ishan Rohatgi — DevOps Engineer &amp; Scaler Learner</title>
+<meta name="description" content="Portfolio of Ishan Rohatgi, DevOps engineer in Delhi learning at Scaler — AWS EKS, Docker, Kubernetes, Jenkins CI/CD and Argo CD GitOps projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b12; --panel:#0d1522; --panel2:#101a2b;
+  --line:rgba(148,184,255,.14); --line2:rgba(148,184,255,.26);
+  --text:#e8eef7; --muted:#9db0c7; --faint:#6b7f98;
+  --cyan:#38e1c6; --blue:#5ea8ff; --green:#4ade80; --amber:#fbbf24; --violet:#a78bfa;
+  --radius:16px;
+  --font-d:'Sora',sans-serif; --font-b:'Manrope',sans-serif; --font-m:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);line-height:1.6;overflow-x:hidden}
+::selection{background:rgba(56,225,198,.35)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 500px at 85% -5%,rgba(56,225,198,.10),transparent 60%),
+    radial-gradient(800px 520px at -10% 30%,rgba(94,168,255,.09),transparent 60%),var(--bg)}
+.bg-fx::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(148,184,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,184,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 100%);
+          mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 100%)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(7,11,18,.78);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-family:var(--font-m);font-weight:700;font-size:1rem;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo .mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:.8rem;color:#04241d;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));font-family:var(--font-d);font-weight:800}
+.logo .tilde{color:var(--cyan)}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{padding:9px 12px;border-radius:9px;font-size:.9rem;font-weight:600;color:var(--muted);transition:.2s;min-height:40px;display:flex;align-items:center}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(148,184,255,.09)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:.25s}
+.burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:12px;font-weight:700;font-size:.94rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s;min-height:46px;font-family:var(--font-b)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),#2bb3e0);color:#03231e;box-shadow:0 8px 28px rgba(56,225,198,.22)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(148,184,255,.06);border-color:var(--line2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+
+/* hero */
+.hero{padding:118px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
+.status-pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border:1px solid rgba(74,222,128,.4);
+  background:rgba(74,222,128,.08);border-radius:999px;font-size:.83rem;font-weight:700;color:#86efac}
+.status-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{font-family:var(--font-d);font-size:clamp(2.5rem,6vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:18px 0 6px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--blue) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role-line{font-family:var(--font-m);font-size:clamp(.98rem,2.5vw,1.22rem);color:var(--cyan);min-height:1.8em;font-weight:500}
+.role-line .prompt{color:var(--faint)}
+.caret{display:inline-block;width:9px;height:1.05em;background:var(--cyan);vertical-align:-.16em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lede{color:var(--muted);font-size:1.04rem;max-width:36em;margin:12px 0 24px}
+.hero p.lede strong{color:var(--text)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;color:var(--faint);font-size:.88rem;font-weight:600}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta svg{width:15px;height:15px;color:var(--cyan)}
+
+/* terminal card */
+.term{background:linear-gradient(180deg,#0c1424,#090f1a);border:1px solid var(--line2);border-radius:var(--radius);
+  box-shadow:0 26px 60px rgba(0,0,0,.5);overflow:hidden;transform:rotate(.6deg)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:11px 15px;border-bottom:1px solid var(--line);background:rgba(148,184,255,.04)}
+.term-bar i{width:11px;height:11px;border-radius:50%}
+.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:8px;font-family:var(--font-m);font-size:.76rem;color:var(--faint)}
+.term-body{padding:14px 17px 16px;font-family:var(--font-m);font-size:.82rem;line-height:1.7}
+.term-head{display:flex;gap:14px;align-items:center;margin-bottom:11px}
+.term-head img{width:48px;height:48px;border-radius:14px;border:2px solid rgba(56,225,198,.5)}
+.term-head .who{font-family:var(--font-d);font-weight:700;font-size:1rem;line-height:1.3}
+.term-head .sub{color:var(--faint);font-size:.78rem}
+.tk{color:var(--violet)} .tv{color:#b7e4c7} .tc{color:var(--faint)} .tp{color:var(--cyan)}
+.term-body .row{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* sections */
+section{padding:42px 0 2px}
+.sec-head{margin-bottom:18px}
+.sec-kicker{font-family:var(--font-m);font-size:.78rem;color:var(--cyan);font-weight:700}
+.sec-head h2{font-family:var(--font-d);font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em;margin-top:6px}
+.sec-head p{color:var(--muted);max-width:44em;margin-top:5px;font-size:.93rem}
+html.js .reveal{transition:opacity .45s ease,transform .45s ease}
+
+/* scaler journey */
+.arc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.arc-item{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:11px 14px;position:relative}
+.arc-item .when{font-family:var(--font-m);font-size:.74rem;color:var(--cyan);font-weight:700}
+.arc-item h3{font-family:var(--font-d);font-size:.92rem;margin:4px 0 0;line-height:1.32}
+.arc-item p{color:var(--muted);font-size:.84rem;line-height:1.5}
+.arc-item.now{border-color:rgba(56,225,198,.5);background:linear-gradient(180deg,rgba(56,225,198,.07),var(--panel))}
+
+/* scaler milestone achievement card */
+.milestone{position:relative;overflow:hidden;border-radius:18px;margin-bottom:12px;padding:26px 24px 18px;
+  background:linear-gradient(118deg,#081f57 0%,#0f4fc4 48%,#5b21b6 100%);
+  border:1px solid rgba(147,197,253,.45);box-shadow:0 24px 55px rgba(15,79,196,.35)}
+.milestone::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background:
+    radial-gradient(circle 3px at 12% 22%,#fbbf24 98%,transparent),
+    radial-gradient(circle 2.5px at 32% 12%,#38e1c6 98%,transparent),
+    radial-gradient(circle 3px at 58% 18%,#f472b6 98%,transparent),
+    radial-gradient(circle 2.5px at 78% 10%,#fde68a 98%,transparent),
+    radial-gradient(circle 3px at 92% 30%,#38e1c6 98%,transparent),
+    radial-gradient(circle 2.5px at 45% 88%,#fbbf24 98%,transparent),
+    radial-gradient(circle 3px at 85% 82%,#f472b6 98%,transparent),
+    radial-gradient(circle 2px at 6% 72%,#a5f3fc 98%,transparent),
+    radial-gradient(420px 240px at 88% -10%,rgba(255,255,255,.22),transparent 65%)}
+.milestone::after{content:"";position:absolute;inset:auto -60px -90px auto;width:280px;height:280px;border-radius:50%;
+  border:38px solid rgba(255,255,255,.07);pointer-events:none}
+.ms-ribbon{position:absolute;top:0;left:0;z-index:2;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;
+  font-family:var(--font-m);font-size:.74rem;font-weight:700;letter-spacing:.04em;padding:7px 26px 7px 16px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}
+.ms-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center}
+.ms-big{display:flex;align-items:baseline;gap:14px;line-height:1}
+.ms-big .n{font-family:var(--font-d);font-size:clamp(3.9rem,8.5vw,5.7rem);font-weight:800;color:#fff;letter-spacing:-.03em;text-shadow:0 10px 34px rgba(0,0,0,.35)}
+.ms-big .m{font-family:var(--font-d);font-size:clamp(1.35rem,3vw,1.85rem);font-weight:700;color:#dbeafe}
+.ms-left p{color:#e0ecff;font-size:.98rem;line-height:1.45;margin-top:6px;font-weight:600}
+.ms-brand{margin-top:12px;font-family:var(--font-m);font-size:.78rem;font-weight:700;letter-spacing:.14em;color:#93c5fd}
+.ms-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ms-stat{background:rgba(4,24,64,.42);border:1px solid rgba(191,219,254,.28);border-radius:12px;padding:12px 14px;backdrop-filter:blur(4px)}
+.ms-stat .v{font-family:var(--font-d);font-size:1.4rem;font-weight:800;color:#fff;line-height:1.15}
+.ms-stat .v .unit{font-size:.95rem;color:#bfdbfe;font-weight:700}
+.ms-stat .l{color:#bfdbfe;font-size:.79rem;font-weight:600;margin-top:2px;line-height:1.4}
+.ms-foot{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(191,219,254,.28)}
+.ms-chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:#eff6ff;
+  background:rgba(255,255,255,.12);border:1px solid rgba(191,219,254,.35);border-radius:999px;padding:6px 11px}
+.ms-chip svg{width:15px;height:15px;color:#fbbf24;flex:none}
+.ms-chip.gold{background:linear-gradient(90deg,rgba(251,191,36,.28),rgba(251,191,36,.12));border-color:rgba(251,191,36,.6);color:#fef3c7}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.proj{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel2),var(--panel));
+  padding:17px;transition:.25s;overflow:hidden;display:flex;flex-direction:column}
+.proj::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));opacity:0;transition:.25s}
+.proj:hover{transform:translateY(-4px);border-color:rgba(56,225,198,.5)}
+.proj:hover::before{opacity:1}
+.proj .pnum{font-family:var(--font-m);color:var(--faint);font-size:.78rem;font-weight:700}
+.proj h3{font-family:var(--font-d);font-size:1.02rem;line-height:1.32;margin:5px 0 6px}
+.proj p{color:var(--muted);font-size:.88rem;line-height:1.55;flex:1}
+.proj .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 9px}
+.tag{font-family:var(--font-m);font-size:.72rem;padding:3px 9px;border-radius:7px;background:rgba(94,168,255,.1);color:#a9ccff;border:1px solid rgba(94,168,255,.22)}
+.proj .plink{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--cyan);font-size:.86rem;min-height:32px}
+.proj .plink svg{width:15px;height:15px}
+
+/* repos */
+.repo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.repo{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:6px;transition:.22s}
+.repo:hover{border-color:rgba(56,225,198,.5);transform:translateY(-3px)}
+.repo .rname{font-family:var(--font-m);font-weight:700;font-size:.82rem;color:var(--blue);display:flex;gap:8px;align-items:flex-start;word-break:break-word;line-height:1.4}
+.repo .rname svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--faint)}
+.repo p{color:var(--muted);font-size:.82rem;flex:1;line-height:1.5}
+.repo .rmeta{display:flex;align-items:center;gap:12px;font-size:.76rem;color:var(--faint);font-weight:600;flex-wrap:wrap}
+.lang{display:inline-flex;align-items:center;gap:6px}
+.lang i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.repos-cta{text-align:center;margin-top:17px}
+
+/* skills */
+.skills-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:5px 18px}
+.skill-row{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.skill-row:last-child{border-bottom:none}
+.skill-row h3{font-family:var(--font-d);font-size:.86rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--font-m);font-size:.75rem;font-weight:500;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(148,184,255,.05);color:#cfe0f4}
+
+/* experience + education */
+.exp-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:17px}
+.card .when{font-family:var(--font-m);font-size:.76rem;color:var(--cyan);font-weight:700}
+.card h3{font-family:var(--font-d);font-size:1rem;margin:4px 0 2px}
+.card .org{color:var(--muted);font-weight:700;font-size:.88rem;margin-bottom:9px}
+.card ul{list-style:none;display:grid;gap:6px}
+.card li{color:var(--muted);padding-left:18px;position:relative;font-size:.88rem;line-height:1.55}
+.card li::before{content:"▸";position:absolute;left:2px;color:var(--cyan);font-weight:700}
+.card li strong{color:var(--text)}
+.cred-list{list-style:none;display:grid;gap:10px}
+.cred-list li{padding-left:0}
+.cred-list li::before{content:none}
+.cred-list .ct{font-weight:700;color:var(--text);font-size:.9rem;line-height:1.38}
+.cred-list .cs{color:var(--muted);font-size:.83rem;line-height:1.5}
+.badge{display:inline-block;margin-left:8px;vertical-align:1px;font-family:var(--font-m);font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.badge-live{background:rgba(74,222,128,.12);color:#86efac;border:1px solid rgba(74,222,128,.35)}
+.badge-done{background:rgba(94,168,255,.1);color:#a9ccff;border:1px solid rgba(94,168,255,.3)}
+
+/* contact footer */
+.contact{margin:42px 0 0;border-top:1px solid var(--line);
+  background:radial-gradient(600px 280px at 50% -10%,rgba(56,225,198,.10),transparent 65%)}
+.contact-in{padding:30px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+.contact h2{font-family:var(--font-d);font-size:clamp(1.5rem,3.6vw,2rem);font-weight:800;letter-spacing:-.015em;margin-top:8px}
+.contact p{color:var(--muted);max-width:34em;margin:8px auto 16px;font-size:.93rem}
+.contact-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.contact-links a,.contact-links span{display:inline-flex;align-items:center;gap:8px;font-size:.89rem;font-weight:700;color:#cfe0f4;
+  border:1px solid var(--line2);background:rgba(148,184,255,.05);border-radius:999px;padding:9px 15px;min-height:40px;transition:.2s}
+.contact-links a:hover{border-color:var(--cyan);color:var(--cyan)}
+.contact-links svg{width:15px;height:15px;color:var(--cyan);flex:none}
+.contact-ctas{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.foot-line{margin-top:26px;color:var(--faint);font-size:.84rem;font-weight:600;display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap}
+.foot-mono{font-family:var(--font-m);font-size:.78rem}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:#0e2a24;border:1px solid rgba(56,225,198,.55);color:#a7f3d0;padding:12px 20px;border-radius:12px;font-weight:700;font-size:.9rem;
+  z-index:200;transition:.35s;opacity:0;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .term{transform:none;max-width:540px}
+  .arc{grid-template-columns:repeat(2,1fr)}
+  .repo-grid{grid-template-columns:repeat(2,1fr)}
+  .exp-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .nav-links{position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:2px;padding:12px 18px 18px;
+    background:rgba(8,12,20,.97);border-bottom:1px solid var(--line);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px;font-size:1rem}
+  .burger{display:flex}
+  .hero{padding-top:98px}
+  .proj-grid{grid-template-columns:1fr}
+  section{padding-top:36px}
+  .skill-row{grid-template-columns:1fr;gap:9px}
+}
+@media(max-width:760px){
+  .ms-grid{grid-template-columns:1fr;gap:20px}
+  .milestone{padding:40px 17px 16px}
+}
+@media(max-width:520px){
+  .ms-stats{grid-template-columns:1fr 1fr;gap:9px}
+  .ms-stat{padding:10px 12px}
+  .ms-stat .v{font-size:1.2rem}
+  .arc{grid-template-columns:1fr}
+  .repo-grid{grid-template-columns:1fr}
+  .term-body{font-size:.78rem;padding:15px}
+  .hero-ctas .btn{flex:1;justify-content:center;white-space:nowrap;font-size:.88rem;padding:11px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Ishan Rohatgi — home">
+      <span class="mark">IR</span><span>ishan<span class="tilde">~</span>devops</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#journey">Scaler Journey</a>
+      <a href="#repos">GitHub</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status-pill"><span class="dot"></span>Open to DevOps roles · Delhi NCR</span>
+        <h1>Hi, I'm <span class="grad">Ishan Rohatgi</span></h1>
+        <div class="role-line"><span class="prompt">$</span> <span id="typed">DevOps Engineer</span><span class="caret"></span></div>
+        <p class="lede">DevOps engineer with <strong>3 years in infrastructure operations</strong> at Accenture, 14 months into Scaler's DevOps programme — building with AWS EKS, Docker, Kubernetes, Jenkins CI/CD and Argo CD GitOps.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://github.com/ishanrohatgi9" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub profile</a>
+          <button class="btn btn-ghost downloadBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download résumé</button>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Delhi, India</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>AZ-104 Certified</span>
+        </div>
+      </div>
+
+      <div class="term" aria-label="Profile summary in terminal style">
+        <div class="term-bar"><i></i><i></i><i></i><span>ishan@devops: ~/profile.yaml</span></div>
+        <div class="term-body">
+          <div class="term-head">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAGkCAIAAADxLsZiAAAMRklEQVR4nOzWMQ2AQBBEUUJOB7hDFO5AwUqgmoKObSgu71ej4GVGVS2SNHtrBuxgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdp+wGxlqd1x3pvRf575lenaenWfn2Xl2nt372cEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MGug93DTh0MAAAAIBDzt+4Rxk1isIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAe7OHbHDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgF8fu2I3dOqYBIASCKJozcrhDFO5AwUqg2iAAqHhTjYKXr+yUnbJTdspO2Sk7ZafslJ2yU3bKTtkpO2Wn7JSdslN2yk7ZKTtlp+yUnbJTdspO2Sk7ZafslJ2yU3bKTtkpO2Wn7JSdslN2yk7ZKTtlp+yUnbJTdspO2Sk7ZafslJ2yU3bKTtkpO2Wn7JSdslN2yk7ZKTtlp+yUnbJTdspO2Sk7ZafslJ2yU3bKTtkpO2Wn7JSdslN2yu5k2X0Rkf/uah95zczWWvnzKjtlp+yUnbLbKzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7B7EbrJTBwMAAAAIxPyte4RxkxjsYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwS6O3bEbu3UwAAAAgEDM37pHGDeLkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkR3ZkV1cdpfd2K1DIwBCKIaC5uo4uqMouoNKUFE4xBfMRqWCnQc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnZ12H05drPR/lyzivW5cpWdslN2yk7ZKbuj7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawg92T2G1266AEAAAEgiD2L3sRfNnBg/ltgmGdnbNzds7O2Tk7Z+fsnJ2zc3bOztk5O2fn7Jyds3N2zs7ZOTtn5+ycnbNzds7O2Tk7Z+fsnJ2zc3bOztk5O2fn7Jyds3N2zs7ZOTtn5+ycnbNzds7O2Tk7Z+fsnJ2zc3bOztk5O2fn7Jyds3N2zs7ZOTtn5+ycnbNzds7O2Tk7Z+fsnJ2zc3bOztk5O2fn7Jyds3N2zs7ZOTtn5+ycnbNzds7O2Tk7Z+fsnJ2zc3bO7s3ZTZJrZ+fsnJ2zc3bOztk5O2fXfHawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwQ52sIMd7GAHO9jBDnawgx3sYAc72MEOdrCDHexgBzvYwa4TO2fn7Jyds3N2zs7ZOTtn5+ycnbNzds7O2Tk7Z+fsnJ2zazy7HQAr1hS9vclAdAAAAABJRU5ErkJggg==" alt="GitHub avatar of Ishan Rohatgi">
+            <div>
+              <div class="who">Ishan Rohatgi</div>
+              <div class="sub">@ishanrohatgi9 · 23 public repos</div>
+            </div>
+          </div>
+          <div class="row"><span class="tp">$</span> cat profile.yaml</div>
+          <div class="row"><span class="tk">name:</span> <span class="tv">Ishan Rohatgi</span></div>
+          <div class="row"><span class="tk">role:</span> <span class="tv">DevOps Engineer</span></div>
+          <div class="row"><span class="tk">stack:</span> <span class="tv">[AWS EKS, Docker, Kubernetes,</span></div>
+          <div class="row"><span class="tv">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jenkins, Argo CD, Ansible]</span></div>
+          <div class="row"><span class="tk">status:</span> <span class="tv">open_to_work: true</span> <span class="tc"># NCR</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">$ kubectl get skills</div>
+        <h2>Skills &amp; tools</h2>
+      </div>
+      <div class="skills-panel reveal">
+        <div class="skill-row"><h3>Cloud &amp; OS</h3><div class="chips"><span class="chip">AWS EC2</span><span class="chip">AWS EKS</span><span class="chip">Microsoft Azure</span><span class="chip">Linux / Unix</span></div></div>
+        <div class="skill-row"><h3>CI/CD &amp; DevOps</h3><div class="chips"><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">Git</span><span class="chip">Argo CD</span><span class="chip">GitOps</span><span class="chip">Maven</span><span class="chip">SonarQube</span></div></div>
+        <div class="skill-row"><h3>Containers</h3><div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Amazon EKS</span><span class="chip">Minikube</span><span class="chip">Docker Hub</span></div></div>
+        <div class="skill-row"><h3>Automation &amp; Monitoring</h3><div class="chips"><span class="chip">Ansible</span><span class="chip">Python</span><span class="chip">Bash / Shell</span><span class="chip">YAML</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">SolarWinds</span></div></div>
+        <div class="skill-row"><h3>Infrastructure &amp; Data Protection</h3><div class="chips"><span class="chip">Commvault</span><span class="chip">NetApp</span><span class="chip">Backup &amp; Recovery</span><span class="chip">DR Support</span><span class="chip">REST APIs</span></div></div>
+      </div>
+    </div>
+  </section>
+
+<section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">$ ls ~/projects/featured</div>
+        <h2>Featured projects</h2>
+        <p>The builds I'm proudest of — GitOps on EKS, Kubernetes microservices, and end-to-end Jenkins CI/CD.</p>
+      </div>
+      <div class="proj-grid">
+        <article class="proj reveal">
+          <div class="pnum">project_01</div>
+          <h3>Argo CD GitOps &amp; Kubernetes Deployment Automation on Amazon EKS</h3>
+          <p>Provisioned an AWS EKS cluster and deployed Kubernetes workloads through Argo CD Applications connected to Git repositories. Implemented the App of Apps pattern with automated sync, self-healing and pruning to correct configuration drift.</p>
+          <div class="tags"><span class="tag">Amazon EKS</span><span class="tag">Argo CD</span><span class="tag">GitOps</span><span class="tag">Kubernetes</span></div>
+          <a class="plink" href="https://github.com/ishanrohatgi9" target="_blank" rel="noopener">See it on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="proj reveal">
+          <div class="pnum">project_02</div>
+          <h3>Kubernetes Microservices Orchestration &amp; Deployment</h3>
+          <p>Containerized microservices with Docker and deployed them using Kubernetes Deployments, Services, ConfigMaps and Secrets — with health probes and rolling updates for zero-downtime releases.</p>
+          <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Microservices</span><span class="tag">Rolling Updates</span></div>
+          <a class="plink" href="https://github.com/ishanrohatgi9/microservices-deployment" target="_blank" rel="noopener">See it on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="proj reveal">
+          <div class="pnum">project_03</div>
+          <h3>Java CI/CD Automation with Jenkins Pipeline</h3>
+          <p>Automated Maven builds, JUnit tests and WAR packaging with Jenkins Pipeline-as-Code, then published Docker images and deployed the application to AWS EC2.</p>
+          <div class="tags"><span class="tag">Jenkins</span><span class="tag">Maven</span><span class="tag">JUnit</span><span class="tag">Docker</span><span class="tag">AWS EC2</span></div>
+          <a class="plink" href="https://github.com/ishanrohatgi9/addressbook" target="_blank" rel="noopener">See it on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="proj reveal">
+          <div class="pnum">project_04</div>
+          <h3>AWS Infrastructure &amp; Kubernetes Deployment</h3>
+          <p>Integrated EC2, Jenkins, Docker and Kubernetes with a GitHub Multibranch Pipeline, automating Minikube deployments over SSH with kubectl.</p>
+          <div class="tags"><span class="tag">AWS EC2</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Minikube</span><span class="tag">kubectl</span></div>
+          <a class="plink" href="https://github.com/ishanrohatgi9/aws-jenkins-docker-kubernetes-cicd" target="_blank" rel="noopener">See it on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">$ git log --career</div>
+        <h2>Experience &amp; credentials</h2>
+      </div>
+      <div class="exp-grid">
+        <div class="card reveal">
+          <div class="when">MARCH 2024 — PRESENT · DELHI</div>
+          <h3>Infra Managed Service Analyst</h3>
+          <div class="org">Accenture</div>
+          <ul>
+            <li>Support enterprise hybrid infrastructure, contributing to service availability and business continuity.</li>
+            <li>Monitor infrastructure and backups; triage incidents and coordinate root cause analysis.</li>
+            <li>Commvault and NetApp backup validation, restore testing, recovery documentation and Disaster Recovery readiness.</li>
+            <li>Incident, problem and change processes under ITIL, with SLA tracking and escalations.</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <ul class="cred-list">
+            <li>
+              <div class="ct">Scaler DevOps &amp; Cloud Computing<span class="badge badge-live">In progress</span></div>
+              <div class="cs">Extensive programme, 14 months in.</div>
+            </li>
+            <li>
+              <div class="ct">Microsoft Certified: Azure Administrator Associate<span class="badge badge-done">AZ-104</span></div>
+              <div class="cs">Azure identities, governance, storage, compute and networking.</div>
+            </li>
+            <li>
+              <div class="ct">BCA — Amity University</div>
+              <div class="cs">Bachelor of Computer Applications, full-time, Jan 2020 – Aug 2023.</div>
+            </li>
+            <li>
+              <div class="ct">ACE Award — Bright Beginner</div>
+              <div class="cs">Recognised at Accenture. Also: Postman API Fundamentals Student Expert.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="journey">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">$ scaler --journey</div>
+        <h2>My Scaler journey</h2>
+        <p>14 months into Scaler's DevOps &amp; Cloud Computing programme — still learning, still shipping.</p>
+      </div>
+
+      <div class="milestone reveal" aria-label="Scaler milestone: 14 months of learning, 525 problems solved, top 20 percent of learners">
+        <span class="ms-ribbon">★ New Milestone</span>
+        <div class="ms-grid">
+          <div class="ms-left">
+            <div class="ms-big"><span class="n"><span data-count="14">14</span></span><span class="m">months</span></div>
+            <p>of knowledge gained<br>and many more to go!</p>
+            <div class="ms-brand">SCALER · DEVOPS BEGINNER COURSE</div>
+          </div>
+          <div class="ms-stats">
+            <div class="ms-stat"><div class="v"><span data-count="425">425</span>+ <span class="unit">Days</span></div><div class="l">invested in learning</div></div>
+            <div class="ms-stat"><div class="v"><span data-count="10400">10,400</span>+</div><div class="l">minutes spent actively learning</div></div>
+            <div class="ms-stat"><div class="v"><span data-count="525">525</span></div><div class="l">problems solved</div></div>
+            <div class="ms-stat"><div class="v">71.62%</div><div class="l">problem-solving percentage</div></div>
+          </div>
+        </div>
+        <div class="ms-foot">
+          <span class="ms-chip gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Top 20% of learners at Scaler</span>
+          <span class="ms-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-4.7-4.6-6.8-5.5-11C11.6 6.6 10 8.6 8.7 8.4 7.9 6.9 8 4.6 8.6 2 5.6 4.3 5 7.9 5 11.4 5 15.5 8 22 12 22z"/></svg>Best streak · 11 days</span>
+          <span class="ms-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>“DevOps Tools — Contest R1” completed · 9 Dec 2026</span>
+        </div>
+      </div>
+
+
+      <div class="arc">
+        <div class="arc-item reveal">
+          <div class="when">FEB 2026</div>
+          <h3>Linux &amp; Python automation</h3>
+        </div>
+        <div class="arc-item reveal">
+          <div class="when">MAY 2026</div>
+          <h3>Docker</h3>
+        </div>
+        <div class="arc-item reveal">
+          <div class="when">SEP 2026</div>
+          <h3>Kubernetes microservices</h3>
+        </div>
+        <div class="arc-item reveal">
+          <div class="when">OCT 2026</div>
+          <h3>Jenkins CI/CD</h3>
+        </div>
+        <div class="arc-item reveal">
+          <div class="when">OCT – DEC 2026</div>
+          <h3>GitHub Actions advanced labs</h3>
+        </div>
+        <div class="arc-item now reveal">
+          <div class="when">DEC 2026 · NOW</div>
+          <h3>Argo CD GitOps on EKS</h3>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="repos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-kicker">$ gh repo list ishanrohatgi9</div>
+        <h2>GitHub repositories</h2>
+        <p>The best of <a href="https://github.com/ishanrohatgi9" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">github.com/ishanrohatgi9</a>.</p>
+      </div>
+      <div class="repo-grid" id="repoGrid"></div>
+      <div class="repos-cta reveal">
+        <a class="btn btn-primary" href="https://github.com/ishanrohatgi9?tab=repositories" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          View all 23 repositories</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div class="sec-kicker">$ ./connect.sh --hire</div>
+    <h2>Let's build reliable systems together</h2>
+    <p>Open to DevOps, Cloud DevOps, Platform and SRE roles across Delhi NCR. Email is fastest — I usually reply within a day.</p>
+    <div class="contact-links">
+      <a href="mailto:ishanrohatgi9@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>ishanrohatgi9@gmail.com</a>
+      <a href="tel:+919631348105"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91-9631348105</a>
+      <a href="https://github.com/ishanrohatgi9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>github.com/ishanrohatgi9</a>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Delhi, India</span>
+    </div>
+    <div class="contact-ctas">
+      <a class="btn btn-primary" href="mailto:ishanrohatgi9@gmail.com?subject=DevOps%20opportunity%20for%20Ishan%20Rohatgi">Send me an email</a>
+      <button class="btn btn-ghost downloadBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download résumé</button>
+      <button class="btn btn-ghost" id="copyEmail" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy email</button>
+    </div>
+    <div class="foot-line">
+      <span>© <span id="year">2026</span> Ishan Rohatgi · DevOps Engineer · Delhi, India</span>
+      <span class="foot-mono">exit 0 // thanks for visiting</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* mobile nav */
+  var burger = document.getElementById("burger");
+  var navLinks = document.getElementById("navLinks");
+  burger.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  navLinks.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      navLinks.classList.remove("open");
+      burger.classList.remove("open");
+      burger.setAttribute("aria-expanded","false");
+    }
+  });
+
+  /* typing roles */
+  var roles = ["DevOps Engineer","Scaler DevOps Learner","Kubernetes & GitOps Builder","CI/CD Automation with Jenkins","AWS · Docker · Kubernetes"];
+  var typed = document.getElementById("typed");
+  if(reduced){
+    typed.textContent = roles[0];
+  } else {
+    var ri = 0, ci = roles[0].length, deleting = true;
+    typed.textContent = roles[0];
+    function tick(){
+      var word = roles[ri];
+      if(deleting){
+        ci--;
+        typed.textContent = word.slice(0, ci);
+        if(ci === 0){ deleting = false; ri = (ri + 1) % roles.length; setTimeout(tick, 350); return; }
+        setTimeout(tick, 34);
+      } else {
+        word = roles[ri];
+        ci++;
+        typed.textContent = word.slice(0, ci);
+        if(ci === word.length){ deleting = true; setTimeout(tick, 2100); return; }
+        setTimeout(tick, 62);
+      }
+    }
+    setTimeout(tick, 2200);
+  }
+
+  /* repositories — 6 best shown, full list on GitHub */
+  var LANG_COLORS = { Python:"#3572A5", Java:"#b07219", JavaScript:"#f1e05a", HTML:"#e34c26" };
+  var repos = [
+    {name:"aws-jenkins-docker-kubernetes-cicd", desc:"Jenkins + Docker + Kubernetes CI/CD on AWS EC2.", lang:"HTML", updated:"Oct 2026", url:"https://github.com/ishanrohatgi9/aws-jenkins-docker-kubernetes-cicd"},
+    {name:"microservices-deployment", desc:"Containerized microservices on Kubernetes.", lang:"Python", updated:"Sep 2026", url:"https://github.com/ishanrohatgi9/microservices-deployment"},
+    {name:"artifact-pipeline-lab", desc:"Building and publishing pipeline artifacts.", lang:"Python", updated:"Dec 2026", url:"https://github.com/ishanrohatgi9/artifact-pipeline-lab"},
+    {name:"github-actions-advanced-lab", desc:"Advanced GitHub Actions workflows.", lang:"JavaScript", updated:"Oct 2026", url:"https://github.com/ishanrohatgi9/github-actions-advanced-lab"},
+    {name:"linux-log-analyzer-python", desc:"Python log analyzer for errors and warnings.", lang:"Python", updated:"Feb 2026", url:"https://github.com/ishanrohatgi9/linux-log-analyzer-python"},
+    {name:"linux-system-health-monitor", desc:"Python system health monitor for Linux.", lang:"Python", updated:"Feb 2026", url:"https://github.com/ishanrohatgi9/linux-system-health-monitor"}
+  ];
+  var grid = document.getElementById("repoGrid");
+  var bookSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+  repos.forEach(function(r){
+    var a = document.createElement("a");
+    a.className = "repo reveal";
+    a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span class="rname">' + bookSvg + '<span></span></span><p></p>' +
+      '<span class="rmeta"><span class="lang"><i style="background:' + (LANG_COLORS[r.lang] || "#8b949e") + '"></i>' + r.lang + '</span>' +
+      '<span>Updated ' + r.updated + '</span></span>';
+    a.querySelector(".rname span").textContent = r.name;
+    a.querySelector("p").textContent = r.desc;
+    grid.appendChild(a);
+  });
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  function revealInView(){
+    var limit = window.innerHeight + 160;
+    revealEls.forEach(function(el){
+      if(!el.classList.contains("in") && el.getBoundingClientRect().top < limit) el.classList.add("in");
+    });
+  }
+  if(reduced){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    if("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, {threshold: 0.05, rootMargin: "0px 0px 160px 0px"});
+      revealEls.forEach(function(el){ io.observe(el); });
+    }
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if(!ticking){
+        ticking = true;
+        requestAnimationFrame(function(){ revealInView(); ticking = false; });
+      }
+    }, {passive: true});
+    window.addEventListener("resize", revealInView);
+    revealInView();
+  }
+
+  /* animated counters */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if(reduced){ el.textContent = target.toLocaleString("en-IN"); return; }
+    var start = null, dur = 1100;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN");
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if("IntersectionObserver" in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
+      });
+    }, {threshold: 0.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* active nav link */
+  var sections = ["skills","projects","experience","journey","repos","contact"];
+  var linkMap = {};
+  navLinks.querySelectorAll("a").forEach(function(a){ linkMap[a.getAttribute("href").slice(1)] = a; });
+  if("IntersectionObserver" in window){
+    var sio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(linkMap).forEach(function(k){ linkMap[k].classList.remove("active"); });
+          if(linkMap[en.target.id]) linkMap[en.target.id].classList.add("active");
+        }
+      });
+    }, {rootMargin: "-40% 0px -55% 0px"});
+    sections.forEach(function(id){
+      var s = document.getElementById(id);
+      if(s) sio.observe(s);
+    });
+  }
+
+  /* toast */
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+
+  /* copy email */
+  document.getElementById("copyEmail").addEventListener("click", function(){
+    var email = "ishanrohatgi9@gmail.com";
+    function done(){ showToast("Email address copied: " + email); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, function(){ showToast(email); });
+    } else {
+      showToast(email);
+    }
+  });
+
+  /* download resume as a standalone printable file */
+  var RESUME_BODY =
+    '<h3 class="rname">Ishan Rohatgi</h3>' +
+    '<div class="rtitle">DevOps &amp; Infrastructure Operations Engineer</div>' +
+    '<div class="rcontact">Delhi, India &nbsp;·&nbsp; ishanrohatgi9@gmail.com &nbsp;·&nbsp; +91-9631348105 &nbsp;·&nbsp; github.com/ishanrohatgi9</div>' +
+    '<h4>Summary</h4>' +
+    '<p>DevOps and Infrastructure Operations professional with 3 years of experience supporting enterprise hybrid infrastructure. Hands-on project experience with AWS EC2 and EKS, Docker, Kubernetes, Jenkins CI/CD and Argo CD GitOps, built through 14 months in Scaler\'s DevOps &amp; Cloud Computing programme (in progress) and 23 public GitHub repositories. Skilled in Linux/Unix, Python, Bash, Ansible, Prometheus and Grafana, with experience in infrastructure monitoring, recovery operations and incident analysis.</p>' +
+    '<h4>Skills</h4>' +
+    '<p class="rskill"><strong>Cloud &amp; OS:</strong> AWS EC2, AWS EKS, Microsoft Azure, Linux/Unix</p>' +
+    '<p class="rskill"><strong>CI/CD &amp; DevOps:</strong> Jenkins, GitHub Actions, Git, Argo CD, GitOps, Maven, SonarQube</p>' +
+    '<p class="rskill"><strong>Containers:</strong> Docker, Kubernetes, Amazon EKS, Minikube, Docker Hub</p>' +
+    '<p class="rskill"><strong>Automation &amp; Monitoring:</strong> Ansible, Python, Bash/Shell, YAML, Prometheus, Grafana, SolarWinds</p>' +
+    '<p class="rskill"><strong>Infrastructure &amp; Data Protection:</strong> Commvault, NetApp, Backup &amp; Recovery, DR Support, REST APIs</p>' +
+    '<h4>Experience</h4>' +
+    '<div class="rrow"><strong>Infra Managed Service Analyst — Accenture, Delhi</strong><span class="rwhen">Mar 2024 – Present</span></div>' +
+    '<ul>' +
+    '<li>Support enterprise hybrid infrastructure and data protection operations across global sites and servers, contributing to service availability and business continuity.</li>' +
+    '<li>Monitor infrastructure and backup environments; investigate alerts, perform incident triage, troubleshoot service issues and coordinate root cause analysis.</li>' +
+    '<li>Support Commvault and NetApp operations including backup validation, restore testing and recovery documentation; assist Disaster Recovery readiness and testing.</li>' +
+    '<li>Coordinate incident, problem and change processes under ITIL, track escalations and support SLA adherence.</li>' +
+    '</ul>' +
+    '<h4>Projects</h4>' +
+    '<ul>' +
+    '<li><strong>Argo CD GitOps &amp; Kubernetes Deployment Automation on Amazon EKS</strong> — Provisioned an AWS EKS cluster and deployed Kubernetes workloads through Argo CD Applications connected to Git repositories. Implemented App of Apps pattern, automated sync, self-healing and pruning to correct configuration drift.</li>' +
+    '<li><strong>Kubernetes Microservices Orchestration &amp; Deployment</strong> — Containerized microservices with Docker, deployed using Kubernetes Deployments, Services, ConfigMaps, Secrets, health probes and rolling updates.</li>' +
+    '<li><strong>Java CI/CD Automation with Jenkins Pipeline</strong> — Automated Maven builds, JUnit tests and WAR packaging with Jenkins Pipeline-as-Code; published Docker images and deployed to AWS EC2.</li>' +
+    '<li><strong>AWS Infrastructure &amp; Kubernetes Deployment</strong> — Integrated EC2, Jenkins, Docker and Kubernetes with GitHub Multibranch Pipeline; automated Minikube deployments using SSH and kubectl.</li>' +
+    '</ul>' +
+    '<h4>Education</h4>' +
+    '<div class="rrow"><span><strong>BCA, Amity University</strong> (full-time)</span><span class="rwhen">Jan 2020 – Aug 2023</span></div>' +
+    '<div class="rrow"><span><strong>Scaler DevOps &amp; Cloud Computing Programme</strong></span><span class="rwhen">In progress</span></div>' +
+    '<h4>Certifications &amp; Awards</h4>' +
+    '<ul>' +
+    '<li>Microsoft Certified: Azure Administrator Associate (AZ-104)</li>' +
+    '<li>Postman API Fundamentals Student Expert</li>' +
+    '<li>ACE Award — Bright Beginner, Accenture</li>' +
+    '</ul>';
+
+  function downloadResume(){
+    var css = "body{font-family:Georgia,'Times New Roman',serif;color:#1c2733;max-width:820px;margin:40px auto;padding:0 28px;line-height:1.6;font-size:15px}" +
+      "h3.rname{font-family:Arial,Helvetica,sans-serif;font-size:30px;margin:0;color:#0b1522}" +
+      ".rtitle{color:#0e7490;font-weight:bold;font-family:Arial,Helvetica,sans-serif;margin:2px 0 8px}" +
+      ".rcontact{color:#47586a;font-size:13.5px;border-bottom:2.5px solid #0e7490;padding-bottom:14px}" +
+      "h4{font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#0e7490;margin:24px 0 9px}" +
+      "p,li{color:#33445a}ul{padding-left:19px}li{margin-bottom:5px}" +
+      ".rrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:4px}" +
+      ".rwhen{color:#64788e;font-weight:bold;font-size:13px}.rskill{margin:0 0 5px}" +
+      "@media print{body{margin:0}}";
+    var doc = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\">" +
+      "<title>Ishan Rohatgi — Resume</title><style>" + css + "</style></head><body>" +
+      RESUME_BODY + "</body></html>";
+    var blob = new Blob([doc], {type: "text/html"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "Ishan_Rohatgi_Resume.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    showToast("Résumé downloaded — open it and print to PDF if needed.");
+  }
+  document.querySelectorAll(".downloadBtn").forEach(function(btn){
+    btn.addEventListener("click", downloadResume);
+  });
+})();
+</script>
+</body>
+</html>
